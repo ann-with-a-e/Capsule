@@ -1,6 +1,7 @@
 const glass= document.querySelector('.glass');
 const website=document.querySelector('#website')
 const j=document.querySelectorAll(".object")
+const stage=document.querySelector('.stage')
 let x=0;
 let y=0;
 document.onkeydown=function(event){
@@ -17,10 +18,11 @@ document.onkeydown=function(event){
 
     glass.style.left=x-10+"px";
     glass.style.top=y-10+"px";
-
+stage.className="stage";
     for (const i of j){
         if(x===i.offsetLeft && y===i.offsetTop){
             i.classList.add("big");
+            stage.classList.add("open-"+ i.id)
         } else {
             i.classList.remove("big")
         }
